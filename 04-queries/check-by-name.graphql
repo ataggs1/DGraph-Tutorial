@@ -1,0 +1,8 @@
+{
+  everything(func: has(name)) {
+    uid
+    name
+    title
+    dgraph.type
+  }
+}

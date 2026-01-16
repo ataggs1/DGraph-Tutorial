@@ -1,0 +1,20 @@
+{
+  movies(func: type(Movie)) {
+    uid
+    title
+    rating
+    duration
+    release_date
+    directors {
+      name
+      birth_date
+    }
+    actors {
+      name
+      birth_date
+    }
+    genres {
+      name
+    }
+  }
+}

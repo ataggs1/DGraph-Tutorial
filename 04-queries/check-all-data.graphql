@@ -1,0 +1,8 @@
+{
+  check_data(func: has(dgraph.type)) {
+    uid
+    dgraph.type
+    title
+    name
+  }
+}

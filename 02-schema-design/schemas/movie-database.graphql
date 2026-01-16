@@ -1,0 +1,85 @@
+# Movie Database Schema
+
+title: string @index(term, exact) .
+release_date: dateTime @index(year) .
+duration: int @index(int) .
+rating: float @index(float) .
+plot: string @index(term) .
+poster_url: string .
+directors: [uid] @reverse .
+actors: [uid] @reverse .
+genres: [uid] @reverse .
+studio: uid .
+reviews: [uid] @reverse @count .
+
+name: string @index(term, exact) .
+birth_date: dateTime @index(year) .
+biography: string .
+photo_url: string .
+directed_movies: [uid] @reverse .
+acted_in_movies: [uid] @reverse .
+
+founded: dateTime @index(year) .
+headquarters: string .
+movies: [uid] @reverse .
+
+comment: string @index(term) .
+created_at: dateTime @index(year) .
+reviewer: uid .
+movie: uid .
+
+username: string @index(exact) @upsert .
+email: string @index(exact) @upsert .
+joined_at: dateTime @index(year) .
+favorite_genres: [uid] .
+
+type Movie {
+    title
+    release_date
+    duration
+    rating
+    plot
+    poster_url
+    directors
+    actors
+    genres
+    studio
+    reviews
+}
+
+type Person {
+    name
+    birth_date
+    biography
+    photo_url
+    directed_movies
+    acted_in_movies
+}
+
+type Genre {
+    name
+    movies
+}
+
+type Studio {
+    name
+    founded
+    headquarters
+    movies
+}
+
+type Review {
+    rating
+    comment
+    created_at
+    reviewer
+    movie
+}
+
+type User {
+    username
+    email
+    joined_at
+    reviews
+    favorite_genres
+}

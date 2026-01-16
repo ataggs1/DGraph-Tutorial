@@ -1,0 +1,17 @@
+{
+  scifi_movies(func: type(Movie)) {
+    uid
+    title
+    rating
+    duration
+    directors @filter(has(name)) {
+      name
+    }
+    actors @filter(has(name)) {
+      name
+    }
+    genres @filter(eq(name, "Science Fiction")) {
+      name
+    }
+  }
+}

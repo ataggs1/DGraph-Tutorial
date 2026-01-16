@@ -1,0 +1,67 @@
+type Project {
+    name: string @index(term, exact)
+    description: string @index(term)
+    created_at: dateTime @index(year, month)
+    status: string @index(exact)  # active, completed, archived
+    due_date: dateTime @index(year, month, day)
+    
+    # Relationships
+    owner: Developer
+    team: [Developer] @reverse
+    tasks: [Task] @reverse @count
+    repositories: [Repository] @reverse
+}
+
+type Developer {
+    username: string @index(exact) @upsert
+    name: string @index(term)
+    email: string @index(exact) @upsert
+    role: string @index(exact)  # frontend, backend, fullstack, devops
+    hire_date: dateTime @index(year)
+    
+    # Relationships
+    projects: [Project] @reverse
+    assigned_tasks: [Task] @reverse
+    commits: [Commit] @reverse @count
+}
+
+type Task {
+    title: string @index(term, exact)
+    description: string @index(term)
+    priority: string @index(exact)  # low, medium, high, critical
+    status: string @index(exact)    # todo, in_progress, review, done
+    created_at: dateTime @index(year, month, day)
+    due_date: dateTime @index(year, month, day)
+    estimated_hours: int @index(int)
+    
+    # Relationships
+    project: Project
+    assignee: Developer
+    reporter: Developer
+    dependencies: [Task] @reverse
+    subtasks: [Task] @reverse
+}
+
+type Repository {
+    name: string @index(exact, term)
+    url: string @index(exact) @upsert
+    language: string @index(exact)
+    created_at: dateTime @index(year)
+    
+    # Relationships
+    project: Project
+    commits: [Commit] @reverse @count
+    contributors: [Developer] @reverse
+}
+
+type Commit {
+    hash: string @index(exact) @upsert
+    message: string @index(term)
+    timestamp: dateTime @index(year, month, day)
+    additions: int @index(int)
+    deletions: int @index(int)
+    
+    # Relationships
+    author: Developer
+    repository: Repository
+}

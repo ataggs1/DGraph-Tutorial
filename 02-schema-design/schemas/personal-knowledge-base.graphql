@@ -1,0 +1,32 @@
+type Note {
+    title: string @index(term, exact)
+    content: string @index(term)
+    created_at: dateTime @index(year, month, day)
+    updated_at: dateTime
+    
+    # Relationships
+    author: Person
+    tags: [Tag] @reverse
+    related_notes: [Note] @reverse
+    references: [Source] @reverse
+}
+
+type Tag {
+    name: string @index(exact, term) @upsert
+    color: string
+    notes: [Note] @reverse @count
+}
+
+type Person {
+    name: string @index(term, exact)
+    email: string @index(exact) @upsert
+    notes: [Note] @reverse
+}
+
+type Source {
+    url: string @index(exact) @upsert
+    title: string @index(term)
+    type: string @index(exact)  # website, book, paper
+    accessed_date: dateTime
+    notes: [Note] @reverse
+}

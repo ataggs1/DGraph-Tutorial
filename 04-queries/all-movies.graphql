@@ -1,0 +1,16 @@
+{
+  all_movies(func: type(Movie)) {
+    uid
+    title
+    rating
+    directors {
+      name
+    }
+    actors {
+      name  
+    }
+    genres {
+      name
+    }
+  }
+}

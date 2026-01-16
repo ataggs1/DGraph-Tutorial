@@ -1,0 +1,58 @@
+services:
+  dgraph-zero:
+    image: dgraph/dgraph:latest
+    container_name: dgraph-zero
+    working_dir: /data/dgraph
+    ports:
+      - 5080:5080
+      - 6080:6080
+    command: dgraph zero --my=dgraph-zero:5080
+    volumes:
+      - dgraph-data:/data/dgraph
+    networks:
+      - dgraph-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  dgraph-alpha:
+    image: dgraph/dgraph:latest
+    container_name: dgraph-alpha
+    working_dir: /data/dgraph
+    ports:
+      - 8080:8080
+      - 9080:9080
+    command: dgraph alpha --my=dgraph-alpha:7080 --zero=dgraph-zero:5080 --security=whitelist=0.0.0.0/0
+    volumes:
+      - dgraph-data:/data/dgraph
+    networks:
+      - dgraph-network
+    depends_on:
+      dgraph-zero:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  dgraph-ratel:
+    image: dgraph/ratel:latest
+    container_name: dgraph-ratel
+    ports:
+      - 8000:8000
+    networks:
+      - dgraph-network
+    depends_on:
+      - dgraph-alpha
+
+volumes:
+  dgraph-data:
+
+networks:
+  dgraph-network:
+    driver: bridge

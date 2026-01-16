@@ -1,0 +1,40 @@
+{
+  "set": [
+    {
+      "uid": "_:inception",
+      "dgraph.type": "Movie",
+      "title": "Inception",
+      "release_date": "2010-07-16T00:00:00Z",
+      "duration": 148,
+      "rating": 8.8
+    },
+    {
+      "uid": "_:nolan",
+      "dgraph.type": "Person",
+      "name": "Christopher Nolan",
+      "birth_date": "1970-07-30T00:00:00Z"
+    },
+    {
+      "uid": "_:dicaprio",
+      "dgraph.type": "Person", 
+      "name": "Leonardo DiCaprio",
+      "birth_date": "1974-11-11T00:00:00Z"
+    },
+    {
+      "uid": "_:action",
+      "dgraph.type": "Genre",
+      "name": "Action"
+    },
+    {
+      "uid": "_:scifi",
+      "dgraph.type": "Genre",
+      "name": "Science Fiction"
+    },
+    {
+      "uid": "_:inception",
+      "directors": [{"uid": "_:nolan"}],
+      "actors": [{"uid": "_:dicaprio"}],
+      "genres": [{"uid": "_:action"}, {"uid": "_:scifi"}]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+type Student {
+    student_id: string @index(exact) @upsert
+    name: string @index(term, exact)
+    email: string @index(exact) @upsert
+    enrollment_date: dateTime @index(year)
+    major: string @index(exact)
+    gpa: float @index(float)
+    
+    # Relationships
+    enrollments: [Enrollment] @reverse
+    advisor: Professor
+}
+
+type Professor {
+    employee_id: string @index(exact) @upsert
+    name: string @index(term, exact)
+    email: string @index(exact) @upsert
+    department: string @index(exact)
+    hire_date: dateTime @index(year)
+    
+    # Relationships
+    teaches: [Course] @reverse
+    advisees: [Student] @reverse
+}
+
+type Course {
+    course_code: string @index(exact) @upsert
+    title: string @index(term, exact)
+    description: string @index(term)
+    credits: int @index(int)
+    max_enrollment: int @index(int)
+    
+    # Relationships
+    instructor: Professor
+    enrollments: [Enrollment] @reverse @count
+    prerequisites: [Course] @reverse
+}
+
+type Enrollment {
+    enrolled_at: dateTime @index(year, month)
+    grade: string @index(exact)  # A, B, C, D, F, W, I
+    status: string @index(exact) # enrolled, completed, dropped
+    
+    # Relationships
+    student: Student
+    course: Course
+}

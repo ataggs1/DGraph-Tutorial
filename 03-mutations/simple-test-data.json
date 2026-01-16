@@ -1,0 +1,20 @@
+{
+  "set": [
+    {
+      "uid": "_:movie1",
+      "dgraph.type": "Movie",
+      "title": "Inception",
+      "rating": 8.8
+    },
+    {
+      "uid": "_:person1", 
+      "dgraph.type": "Person",
+      "name": "Christopher Nolan"
+    },
+    {
+      "uid": "_:genre1",
+      "dgraph.type": "Genre", 
+      "name": "Science Fiction"
+    }
+  ]
+}

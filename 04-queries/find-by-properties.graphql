@@ -1,0 +1,14 @@
+{
+  movies(func: has(title)) {
+    uid
+    title
+    rating
+    dgraph.type
+  }
+  
+  people(func: has(name)) {
+    uid
+    name
+    dgraph.type
+  }
+}
